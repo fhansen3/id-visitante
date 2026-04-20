@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Información del Visitante</title>
+</head>
+<body>
+  <h1>Información del Visitante</h1>
+  
+  <ul id="visitor-info"></ul>
+  
+  <script>
+    // Función para agregar un elemento a la lista
+    function addToVisitorInfo(label, value) {
+      var visitorInfoList = document.getElementById('visitor-info');
+      var listItem = document.createElement('li');
+      listItem.textContent = label + ': ' + value;
+      visitorInfoList.appendChild(listItem);
+    }
+    
+    // Obtener información del visitante
+    addToVisitorInfo('URL actual', window.location.href);
+    addToVisitorInfo('Protocolo', window.location.protocol);
+    addToVisitorInfo('Nombre de host', window.location.hostname);
+    addToVisitorInfo('Ruta', window.location.pathname);
+    addToVisitorInfo('User Agent', window.navigator.userAgent);
+    addToVisitorInfo('Idioma', window.navigator.language);
+    addToVisitorInfo('Plataforma', window.navigator.platform);
+    addToVisitorInfo('Ancho de pantalla', window.screen.width);
+    addToVisitorInfo('Alto de pantalla', window.screen.height);
+    addToVisitorInfo('Ancho disponible de pantalla', window.screen.availWidth);
+    addToVisitorInfo('Alto disponible de pantalla', window.screen.availHeight);
+    addToVisitorInfo('Ancho del área de contenido', window.innerWidth);
+    addToVisitorInfo('Alto del área de contenido', window.innerHeight);
+    addToVisitorInfo('Título de la página', document.title);
+    addToVisitorInfo('Número de enlaces', document.links.length);
+  </script>
+</body>
+</html>

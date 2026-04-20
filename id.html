@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log de Conexiones</title>
+    <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@0.7.28/dist/ua-parser.min.js"></script>
+</head>
+<body>
+    <h1>Registro de Información del Cliente</h1>
+    <div>
+        <p><strong>Navegador:</strong> <span id="navegador"></span></p>
+        <p><strong>Versión del Navegador:</strong> <span id="versionNavegador"></span></p>
+        <p><strong>Motor del Navegador:</strong> <span id="motorNavegador"></span></p>
+        <p><strong>Versión del Motor:</strong> <span id="versionMotor"></span></p>
+        <p><strong>Sistema Operativo:</strong> <span id="sistemaOperativo"></span></p>
+        <p><strong>Versión del Sistema Operativo:</strong> <span id="versionSO"></span></p>
+        <p><strong>Plataforma:</strong> <span id="plataforma"></span></p>
+        <p><strong>Arquitectura de la CPU:</strong> <span id="arquitecturaCPU"></span></p>
+        <p><strong>Idioma:</strong> <span id="idioma"></span></p>
+        <p><strong>Resolución de Pantalla:</strong> <span id="resolucionPantalla"></span></p>
+        <p><strong>Profundidad de Color:</strong> <span id="profundidadColor"></span></p>
+        <p><strong>Zona Horaria:</strong> <span id="zonaHoraria"></span></p>
+        <p><strong>Plugins del Navegador:</strong> <span id="plugins"></span></p>
+        <p><strong>Cookies Habilitadas:</strong> <span id="cookiesHabilitadas"></span></p>
+        <p><strong>Tiempo desde la Instalación del Navegador:</strong> <span id="tiempoDesdeInstalacion"></span> ms</p>
+    </div>
+    <pre id="log"></pre>
+
+    <script>
+        function getClientInfo() {
+            const parser = new UAParser();
+            const result = parser.getResult();
+
+            const info = {
+                navegador: result.browser.name,
+                versionNavegador: result.browser.version,
+                motorNavegador: result.engine.name,
+                versionMotor: result.engine.version,
+                sistemaOperativo: result.os.name,
+                versionSO: result.os.version,
+                plataforma: result.device.type || "desktop",
+                arquitecturaCPU: result.cpu.architecture,
+                idioma: navigator.language,
+                resolucionPantalla: `${screen.width}x${screen.height}`,
+                profundidadColor: screen.colorDepth,
+                zonaHoraria: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                plugins: Array.from(navigator.plugins).map(plugin => plugin.name).join(', '),
+                cookiesHabilitadas: navigator.cookieEnabled,
+                tiempoDesdeInstalacion: new Date().getTime() - performance.timing.navigationStart
+            };
+
+            // Mostrar la información en el HTML
+            document.getElementById('navegador').textContent = info.navegador || 'Desconocido';
+            document.getElementById('versionNavegador').textContent = info.versionNavegador || 'Desconocido';
+            document.getElementById('motorNavegador').textContent = info.motorNavegador || 'Desconocido';
+            document.getElementById('versionMotor').textContent = info.versionMotor || 'Desconocido';
+            document.getElementById('sistemaOperativo').textContent = info.sistemaOperativo || 'Desconocido';
+            document.getElementById('versionSO').textContent = info.versionSO || 'Desconocido';
+            document.getElementById('plataforma').textContent = info.plataforma || 'Desconocido';
+            document.getElementById('arquitecturaCPU').textContent = info.arquitecturaCPU || 'Desconocido';
+            document.getElementById('idioma').textContent = info.idioma || 'Desconocido';
+            document.getElementById('resolucionPantalla').textContent = info.resolucionPantalla || 'Desconocido';
+            document.getElementById('profundidadColor').textContent = info.profundidadColor || 'Desconocido';
+            document.getElementById('zonaHoraria').textContent = info.zonaHoraria || 'Desconocido';
+            document.getElementById('plugins').textContent = info.plugins || 'Desconocido';
+            document.getElementById('cookiesHabilitadas').textContent = info.cookiesHabilitadas ? 'Sí' : 'No';
+            document.getElementById('tiempoDesdeInstalacion').textContent = info.tiempoDesdeInstalacion;
+
+            // Mostrar toda la información en formato JSON
+            document.getElementById('log').textContent = JSON.stringify(info, null, 2);
+
+            // Enviar la información al servidor
+            fetch('/log', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(info)
+            })
+            .then(response => response.json())
+            .then(data => console.log('Log guardado:', data))
+            .catch(error => console.error('Error al guardar el log:', error));
+        }
+
+        getClientInfo();
+    </script>
+</body>
+</html>

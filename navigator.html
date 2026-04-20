@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Información del Visitante - Propiedades de navigator</title>
+</head>
+<body>
+  <h1>Información del Visitante - Propiedades de navigator</h1>
+  
+  <ul id="navigator-info"></ul>
+  
+  <script>
+    // Función para agregar un elemento a la lista
+    function addToNavigatorInfo(label, value) {
+      var navigatorInfoList = document.getElementById('navigator-info');
+      var listItem = document.createElement('li');
+      listItem.textContent = label + ': ' + value;
+      navigatorInfoList.appendChild(listItem);
+    }
+    
+    // Obtener información del visitante desde la propiedad navigator
+    addToNavigatorInfo('User Agent', navigator.userAgent);
+    addToNavigatorInfo('Idioma', navigator.language);
+    addToNavigatorInfo('Plataforma', navigator.platform);
+    addToNavigatorInfo('Versión del navegador', navigator.appVersion);
+    addToNavigatorInfo('Cookie habilitada', navigator.cookieEnabled ? 'Sí' : 'No');
+    addToNavigatorInfo('Versión del sistema operativo', navigator.oscpu);
+    addToNavigatorInfo('Vendedor del navegador', navigator.vendor);
+    addToNavigatorInfo('Versión del motor del navegador', navigator.productSub);
+    addToNavigatorInfo('Plugins instalados', navigator.plugins.length);
+    
+    // Propiedades adicionales de navigator
+    addToNavigatorInfo('Nombre del navegador', navigator.appName);
+    addToNavigatorInfo('Versión del navegador', navigator.appVersion);
+    addToNavigatorInfo('Plataforma y sistema operativo', navigator.platform);
+    addToNavigatorInfo('Idioma preferido', navigator.language);
+    addToNavigatorInfo('Habilitación de cookies', navigator.cookieEnabled ? 'Sí' : 'No');
+    addToNavigatorInfo('User Agent', navigator.userAgent);
+    addToNavigatorInfo('Versión del motor del navegador', navigator.product);
+    addToNavigatorInfo('Versión del motor del navegador (sub)', navigator.productSub);
+    addToNavigatorInfo('Vendedor del navegador', navigator.vendor);
+    addToNavigatorInfo('Versión del vendedor del navegador', navigator.vendorSub);
+    addToNavigatorInfo('Soporte para Java', navigator.javaEnabled() ? 'Sí' : 'No');
+  </script>
+</body>
+</html>

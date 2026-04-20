@@ -1,0 +1,19 @@
+
+fecha
+hora
+
+hash_obd
+dni-genero
+solicitud
+
+pagina_visitada (URL)
+pagina_referrer
+ip
+geo IP ??
+User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0
+Versión del sistema operativo: Windows NT 10.0; Win64; x64
+Plataforma: desktop
+Resolución de Pantalla: 1366x768
+Zona Horaria: America/Argentina/Buenos_Aires
+
+

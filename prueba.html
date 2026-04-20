@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información del Dispositivo</title>
+</head>
+<body>
+    <h1>Información del Dispositivo</h1>
+    <ul id="info-list"></ul>
+
+    <script>
+        function addInfo(description, value) {
+            const infoList = document.getElementById('info-list');
+            const li = document.createElement('li');
+            li.textContent = `${description}: ${value}`;
+            infoList.appendChild(li);
+        }
+
+        // Información del navegador
+        addInfo('User Agent', navigator.userAgent);
+        addInfo('Nombre del navegador', navigator.appName);
+        addInfo('Versión del navegador', navigator.appVersion);
+
+        // Sistema operativo
+        addInfo('Plataforma', navigator.platform);
+
+        // Pantalla
+        addInfo('Resolución de pantalla', `${screen.width}x${screen.height}`);
+        addInfo('Profundidad de color', screen.colorDepth);
+
+        // Red
+        if (navigator.connection) {
+            addInfo('Tipo de conexión', navigator.connection.effectiveType);
+            addInfo('Velocidad de conexión', `${navigator.connection.downlink} Mbps`);
+            addInfo('Ahorro de datos', navigator.connection.saveData ? 'Sí' : 'No');
+        }
+
+        // Geolocalización
+        navigator.geolocation.getCurrentPosition(function(position) {
+            addInfo('Latitud', position.coords.latitude);
+            addInfo('Longitud', position.coords.longitude);
+        });
+
+        // Dispositivos multimedia
+        navigator.mediaDevices.enumerateDevices().then(function(devices) {
+            devices.forEach(function(device) {
+                addInfo(`Dispositivo multimedia (${device.kind})`, device.label);
+            });
+        });
+
+        // Cookies
+        addInfo('Cookies habilitadas', navigator.cookieEnabled ? 'Sí' : 'No');
+
+        // Idioma
+        addInfo('Idioma del navegador', navigator.language);
+
+        // Tiempo de carga de la página
+        window.onload = function() {
+            addInfo('Tiempo de carga', `${performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart} ms`);
+        };
+
+        // Estado de la batería
+        navigator.getBattery().then(function(battery) {
+            addInfo('Nivel de batería', `${battery.level * 100}%`);
+            addInfo('¿Está cargando?', battery.charging ? 'Sí' : 'No');
+            addInfo('Tiempo de carga', `${battery.chargingTime} segundos`);
+            addInfo('Tiempo de descarga', `${battery.dischargingTime} segundos`);
+        });
+
+        // Almacenamiento
+        if (navigator.storage) {
+            navigator.storage.estimate().then(function(estimate) {
+                addInfo('Uso de almacenamiento', `${estimate.usage} bytes`);
+                addInfo('Cuota de almacenamiento', `${estimate.quota} bytes`);
+            });
+        }
+
+        // Información de la tarjeta gráfica
+        var canvas = document.createElement('canvas');
+        var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (gl) {
+            var debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            if (debugInfo) {
+                var vendor = gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL);
+                var renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+                addInfo('Vendedor de la tarjeta gráfica', vendor);
+                addInfo('Tarjeta gráfica', renderer);
+            }
+        }
+
+        // Modo oscuro
+        var prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        addInfo('¿Prefiere el modo oscuro?', prefersDarkScheme.matches ? 'Sí' : 'No');
+
+        // Pantalla táctil
+        addInfo('¿Soporta pantalla táctil?', 'ontouchstart' in window || navigator.maxTouchPoints > 0 ? 'Sí' : 'No');
+
+        // Información de historial
+        addInfo('Longitud del historial', history.length);
+
+        // Vibración
+        navigator.vibrate(1000); // Vibrar por 1 segundo
+
+        // IndexedDB
+        var request = indexedDB.open('miBaseDeDatos', 1);
+        request.onsuccess = function(event) {
+            addInfo('Base de datos', 'Abierta con éxito');
+        };
+        request.onerror = function(event) {
+            addInfo('Base de datos', 'Error al abrir');
+        };
+
+        // Service Workers
+        if ('serviceWorker' in navigator) {
+            addInfo('Service Worker', 'Soportado');
+        }
+
+        // Local Storage
+        localStorage.setItem('clave', 'valor');
+        addInfo('Local Storage', localStorage.getItem('clave'));
+
+        // Session Storage
+        sessionStorage.setItem('clave', 'valor');
+        addInfo('Session Storage', sessionStorage.getItem('clave'));
+
+        // WebRTC
+        var rtcPeerConnection = new RTCPeerConnection();
+        addInfo('Capacidades de WebRTC', JSON.stringify(rtcPeerConnection.getCapabilities()));
+
+        // Web Authentication API
+        navigator.credentials.get({ password: true }).then(function(credential) {
+            addInfo('Credenciales del usuario', JSON.stringify(credential));
+        }).catch(function(error) {
+            addInfo('Error al obtener credenciales del usuario', error.message);
+        });
+
+        // Proximity Sensor API
+        if ('ondeviceproximity' in window) {
+            window.addEventListener('deviceproximity', function(event) {
+                addInfo('Distancia al dispositivo', event.value);
+            });
+        }
+
+        // Clipboard API
+        navigator.clipboard.readText().then(text => {
+            addInfo('Texto en el portapapeles', text);
+        }).catch(err => {
+            addInfo('Error al leer el portapapeles', err.message);
+        });
+
+        // Dispositivos USB
+        navigator.usb.requestDevice({ filters: [] }).then(device => {
+            addInfo('Dispositivo USB seleccionado', device.productName);
+        }).catch(err => {
+            addInfo('Error al seleccionar el dispositivo USB', err.message);
+        });
+
+        // Pointer Events
+        window.addEventListener('pointerdown', function(event) {
+            addInfo('Tipo de dispositivo de entrada', event.pointerType);
+        });
+
+        // Full Screen API
+        if (document.fullscreenEnabled) {
+            document.documentElement.requestFullscreen();
+        }
+        document.addEventListener('fullscreenchange', function() {
+            if (document.fullscreenElement) {
+                addInfo('Modo de pantalla completa', 'Activado');
+            } else {
+                addInfo('Modo de pantalla completa', 'Desactivado');
+            }
+        });
+
+        // Page Visibility API
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                addInfo('Visibilidad de la página', 'Visible');
+            } else {
+                addInfo('Visibilidad de la página', 'No visible');
+            }
+        });
+
+        // Información del navegador en línea
+        addInfo('¿Está en línea?', navigator.onLine ? 'Sí' : 'No');
+
+        // Información del idioma
+        addInfo('Idiomas preferidos', navigator.languages.join(', '));
+
+        // Información del hardware
+        if (navigator.hardwareConcurrency) {
+            addInfo('Número de núcleos del procesador', navigator.hardwareConcurrency);
+        } else {
+            addInfo('Número de núcleos del procesador', 'No disponible');
+        }
+
+        // Memoria
+        if (navigator.deviceMemory) {
+            addInfo('Memoria del dispositivo', navigator.deviceMemory + ' GB');
+        } else {
+            addInfo('Memoria del dispositivo', 'No disponible');
+        }
+
+    </script>
+</body>
+</html>

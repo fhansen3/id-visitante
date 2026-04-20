@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Control de Accesos</title>
+  <script>
+    function obtenerDatosVisitante() {
+      // Obtener la dirección IP del visitante
+      fetch('https://api.ipify.org?format=json')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('ip').textContent = data.ip;
+        })
+        .catch(error => {
+          console.log(error);
+        });
+
+      // Obtener el agente del usuario
+      document.getElementById('user-agent').textContent = navigator.userAgent;
+
+      // Registrar actividad del visitante
+      document.getElementById('formulario').addEventListener('submit', function(event) {
+        event.preventDefault();
+        console.log('Se envió el formulario');
+        // Aquí puedes realizar otras acciones, como enviar los datos a un servidor para su análisis o validación.
+      });
+    }
+  </script>
+</head>
+<body onload="obtenerDatosVisitante()">
+  <h1>Control de Accesos</h1>
+  <p>IP del visitante: <span id="ip"></span></p>
+  <p>Agente del usuario: <span id="user-agent"></span></p>
+  <form id="formulario">
+    <!-- Aquí puedes agregar los campos del formulario -->
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>
